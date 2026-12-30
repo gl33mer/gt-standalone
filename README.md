@@ -1,0 +1,98 @@
+# gt-standalone
+
+A standalone extraction of the claimed isomorphism
+
+    Gal(Q̄/Q) ≅ GT̂
+
+(the absolute Galois group of the rationals and the profinite Grothendieck–Teichmüller group) from [constantterm/gln](https://github.com/constantterm/gln), commit `9924a353b78b2920c20fdf585ae0e302d6206451`.
+
+**The proof is not mine.** It belongs to the upstream author. My part is extracting it and running checks. I am not a researcher in this field.
+
+**Status:** machine-checked, but **not reviewed by a specialist**. This README and the statement check were AI-assisted (see [Credits](#credits)).
+
+## What is claimed
+
+Upstream states this in its public `Challenge.lean` (the `IharaIsomorphism` clause, part of `section_conjecture_theorem`). This repository contains a smaller, independently buildable version, `PadicSections.GrothendieckTeichmullerTheory.iso`.
+
+Let F̂₂ be the free profinite group on x, y. A *GT pair* is (m, f), with m in Ẑ and f in the closure of the commutator subgroup of F̂₂, such that, writing λ = 2m+1 and z = (xy)⁻¹:
+
+    f(x,y) f(y,x) = 1
+    f(z,x) zᵐ f(y,z) yᵐ f(x,y) xᵐ = 1
+    f(x12, x23·x24) f(x13·x23, x34) = f(x23, x34) f(x12·x13, x24·x34) f(x12, x23)    (in B̂₄)
+    x ↦ x^λ,  y ↦ f⁻¹ y^λ f   is bijective on F̂₂
+
+The theorem says that for every embedding Q̄ → ℂ, a suitable "marking" of the geometric fundamental group of P¹ minus {0, 1, ∞} exists, and that for every such marking there is a continuous bijection σ ↦ (m, f) from Gal(Q̄/Q) onto the GT pairs such that:
+
+- the action of σ, by conjugation by a lift, is the one given by (m, f);
+- composition in Gal(Q̄/Q) matches composition of these actions;
+- σ(ζ) = ζ^λ on roots of unity (the cyclotomic character).
+
+## Where to read the statement
+
+In `AnabelianGeometry/GrothendieckTeichmuller/ProfiniteGroups/ProfiniteCompletion/`:
+
+- `Defs.lean` (imports only Mathlib): the GT pairs, the action, the marking
+- `Statement.lean` (imports only `Defs`): `Iso`
+
+**If you know this area, checking these two files is the most useful thing you can do.** Please open an issue if anything is wrong or weaker than it should be.
+
+## Checks run (30 December 2026, on Kaggle)
+
+| Check | Result |
+|---|---|
+| `lake build CheckGT` (Lean 4.34.1) | Built |
+| `#print axioms` for `main`, `main'`, `iso` | Only `propext`, `Classical.choice`, `Quot.sound` |
+| `leanchecker` (Lean's own kernel, trusts imported Mathlib) | Passed |
+| `nanoda` (independent kernel) on the export of `main`, `main'`, `iso` | 99,976 declarations, no errors |
+| Upstream comparison | All 764 `.lean` files and `LICENSE` byte-for-byte identical |
+
+SHA-256 of the file nanoda checked: `c3ddfb0f3c656ab76b9ff8761347802440cb16af7c1fc913e2ccefe95cff3760`. Logs are in `logs/`.
+
+## What has not been established
+
+- That the Lean statements faithfully express the classical conjecture. An AI model read `Iso` and found that it matched; that is a first pass, not an expert audit.
+- `Main` and `Main'` have not been separately reviewed, and the upstream challenge's definitions have not been compared in detail with these.
+- That the argument is understood mathematically. It is spread over hundreds of files, and I have not read or understood it.
+
+## Reproduce
+
+Requires [elan](https://github.com/leanprover/elan).
+
+```bash
+lake exe cache get
+lake build CheckGT
+lake env leanchecker CheckGT AnabelianGeometry ForMathlib
+```
+
+Keep all three names in the last command: they are module prefixes, and `CheckGT` alone would replay only that file.
+
+For nanoda, using [lean4export](https://github.com/leanprover/lean4export) at tag `v4.34.0` (built with Lean 4.34.1) and [nanoda_lib](https://github.com/ammkrn/nanoda_lib) at commit `7aa17cf6d5aca6a298db935f5a317076db2d1e25`:
+
+```bash
+P=PadicSections.GrothendieckTeichmullerTheory
+lake env /path/to/lean4export CheckGT -- $P.main "$P.main'" $P.iso > /tmp/gt.ndjson
+/path/to/nanoda_bin logs/nanoda.json
+```
+
+## Contents
+
+| Path | Origin |
+|---|---|
+| `AnabelianGeometry/GrothendieckTeichmuller/` (669 files) | upstream, unmodified |
+| `AnabelianGeometry/RiemannExistence/` (88 files) | upstream, unmodified |
+| `ForMathlib/Compatibility*` (7 files) | upstream, unmodified |
+| `LICENSE` | upstream, unmodified |
+| `lakefile.toml`, `CheckGT.lean`, `NOTICE`, `README.md`, `RESEARCH_LOG.md`, `logs/` | added here |
+
+Two of the upstream files, `ForMathlib/Compatibility/Basic.lean` and `ReindexedBasis.lean`, are not imported, so they are neither built nor checked.
+
+## License
+
+Apache License 2.0, as upstream. See `LICENSE` and `NOTICE`.
+
+## Credits
+
+- **Upstream proof:** the author of [constantterm/gln](https://github.com/constantterm/gln).
+- **DeepSeek Flash:** manual work at the start of the investigation.
+- **Gemini Helium:** the first half of the investigation.
+- **Claude Sonnet 5.6:** the later verification steps, the statement check, the upstream comparison and the draft of this README.
