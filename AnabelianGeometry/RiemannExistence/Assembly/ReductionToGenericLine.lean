@@ -1,0 +1,32 @@
+import AnabelianGeometry.RiemannExistence.Assembly.ChartAndCompletion
+import AnabelianGeometry.RiemannExistence.Assembly.LocalExistence
+import AnabelianGeometry.RiemannExistence.Assembly.Equivalence
+import AnabelianGeometry.RiemannExistence.Assembly.FiniteEtaleLocalisation
+import AnabelianGeometry.RiemannExistence.Assembly.PointsOfLocalisation
+import AnabelianGeometry.RiemannExistence.Assembly.UnitDiscriminant
+import AnabelianGeometry.RiemannExistence.Assembly.SmoothLocalisation
+import AnabelianGeometry.RiemannExistence.Assembly.OneVariable.Main
+import AnabelianGeometry.RiemannExistence.IntegralFunctions.TwoDiscriminants.Main
+import AnabelianGeometry.RiemannExistence.IntegralFunctions.Converse.Main
+import AnabelianGeometry.RiemannExistence.FiniteEtale.Localisation
+import AnabelianGeometry.RiemannExistence.FiniteEtale.Composition
+import AnabelianGeometry.RiemannExistence.FiniteEtale.Tower
+import AnabelianGeometry.RiemannExistence.FiniteEtale.PrimitiveElement
+import AnabelianGeometry.RiemannExistence.FiniteEtale.Part02
+import AnabelianGeometry.RiemannExistence.FiniteEtale.Part01
+import AnabelianGeometry.RiemannExistence.FiniteEtale.ReducedFibres
+
+noncomputable section
+
+namespace NonPolarizableAndCovers
+
+theorem riemannExistence_of_trivialisationReduction (H5 : GenericLineReduction) : RiemannExistenceTheorem := by
+  have f1r : F1r := coprimePairReduction_proof characteristic_polynomial_lemma_holds (H5 one_variable_case_holds)
+  have b1 : B1 := localExistence_holds₂ chart_holds loc_proof converse (compositionOfConverse_proof converse) tow_proof
+    (primitiveElementReduction_proof characteristic_polynomial_lemma_holds finiteEtale_lemma1 brInt_proof) finiteEtale_lemma1 brInt_proof characteristic_polynomial_lemma_holds a7P_holds f1r coprimePairSeparatesFibres_holds
+    finiteEtale_localization_away points_localization_away_homeomorph finiteEtale_adjoinRoot_of_isUnit_discr smooth_localization_away_mvPolynomial
+  exact riemannExistence_lemma1 b1 converse riemannExistenceEquivalence_holds inv1_proof
+
+end NonPolarizableAndCovers
+
+end

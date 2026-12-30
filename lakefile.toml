@@ -1,0 +1,24 @@
+name = "gt-standalone"
+defaultTargets = ["CheckGT"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "ForMathlib"
+roots = ["ForMathlib.Compatibility"]
+globs = ["ForMathlib.Compatibility"]
+leanOptions = [{name = "autoImplicit", value = false}]
+
+[[lean_lib]]
+name = "AnabelianGeometry"
+roots = ["AnabelianGeometry.GrothendieckTeichmuller", "AnabelianGeometry.RiemannExistence"]
+globs = ["AnabelianGeometry.GrothendieckTeichmuller", "AnabelianGeometry.RiemannExistence"]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+
+[[lean_lib]]
+name = "CheckGT"
+roots = ["CheckGT"]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
