@@ -93,6 +93,6 @@ Apache License 2.0, as upstream. See `LICENSE` and `NOTICE`.
 ## Credits
 
 - **Upstream proof:** the author of [constantterm/gln](https://github.com/constantterm/gln).
-- **DeepSeek Flash:** manual work at the start of the investigation.
+- **DeepSeek Flash 1214:** manual work at the start of the investigation.
 - **Gemini Helium:** the first half of the investigation.
 - **Claude Sonnet 5.6:** the later verification steps, the statement check, the upstream comparison and the draft of this README.
