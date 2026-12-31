@@ -14,7 +14,9 @@ Gal(Q̄/Q) ≅ GT̂
 
 ## What is claimed
 
-Upstream states this in its public `Challenge.lean` (the `IharaIsomorphism` clause, part of `section_conjecture_theorem`). This repository contains a smaller, independently buildable version, `PadicSections.GrothendieckTeichmullerTheory.iso`.
+This repository contains `PadicSections.GrothendieckTeichmullerTheory.iso`, `main` and `main'`.
+
+**Relation to upstream's own statement.** Upstream's `Challenge.lean` states this as `IharaIsomorphism` (part of `section_conjecture_theorem`), using different definitions. Upstream derives `IharaIsomorphism` from `main` (see [`IharaIsomorphism.lean`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/TeichmullerForms/Ihara/IharaIsomorphism.lean) and [`Action.lean`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/TeichmullerForms/Ihara/Action.lean)). That derivation is **not included or checked here**, it depends on a much larger part of upstream, and it does not show that the two statements are equivalent. `iso` itself is not named in upstream's `Challenge.lean`.
 
 Let F̂₂ be the free profinite group on x, y. A *GT pair* is (m, f), with m in Ẑ and f in the closure of the commutator subgroup of F̂₂, such that, writing λ = 2m+1 and z = (xy)⁻¹:
 
@@ -66,7 +68,7 @@ SHA-256 of the file nanoda checked: `c3ddfb0f3c656ab76b9ff8761347802440cb16af7c1
 - `ChallengeDefs.lean` and `Challenge.lean` are kept as **two separate files** (mirroring upstream `Defs.lean` and `Statement.lean`) so Lean generates the exact same file-local `_proof_n` names (`Iso._proof_1/2/3`) as `CheckGT`. A `pp.all` diff of `PadicSections.GrothendieckTeichmullerTheory.Iso` between `CheckGT` and `Challenge` is empty.
 - Merging both into one file caused Lean to deduplicate those auxiliary proof terms against earlier ones in `Gen`/`Ind`, which `con-leche --compare` rejected as differently named declarations even though the types were identical.
 - `comparator.json` matches upstream's schema for `main` and `iso`. `leanprover/comparator` itself was not run on Kaggle because the container lacks `landrun` sandboxing.
-- `main'` lives in `FundamentalGroups/Marking/Statement.lean`, and upstream's `IharaIsomorphism` is stated in `constantterm/gln`'s `Challenge.lean`; neither is included in the 16-line `Challenge.lean`.
+- `main'` lives in `FundamentalGroups/Marking/Statement.lean`, and upstream's `IharaIsomorphism` is stated in `constantterm/gln`'s `Challenge.lean`; neither is included in the 16-line `Challenge.lean`. So `con-leche --compare` covered `main` and `iso`, not `main'`.
 
 ## What has not been established
 
