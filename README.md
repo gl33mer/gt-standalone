@@ -2,7 +2,9 @@
 
 A standalone extraction of the claimed isomorphism
 
-    Gal(Q̄/Q) ≅ GT̂
+```
+Gal(Q̄/Q) ≅ GT̂
+```
 
 (the absolute Galois group of the rationals and the profinite Grothendieck–Teichmüller group) from [constantterm/gln](https://github.com/constantterm/gln), commit `9924a353b78b2920c20fdf585ae0e302d6206451`.
 
@@ -16,10 +18,12 @@ Upstream states this in its public `Challenge.lean` (the `IharaIsomorphism` clau
 
 Let F̂₂ be the free profinite group on x, y. A *GT pair* is (m, f), with m in Ẑ and f in the closure of the commutator subgroup of F̂₂, such that, writing λ = 2m+1 and z = (xy)⁻¹:
 
-    f(x,y) f(y,x) = 1
-    f(z,x) zᵐ f(y,z) yᵐ f(x,y) xᵐ = 1
-    f(x12, x23·x24) f(x13·x23, x34) = f(x23, x34) f(x12·x13, x24·x34) f(x12, x23)    (in B̂₄)
-    x ↦ x^λ,  y ↦ f⁻¹ y^λ f   is bijective on F̂₂
+```
+f(x,y) f(y,x) = 1
+f(z,x) zᵐ f(y,z) yᵐ f(x,y) xᵐ = 1
+f(x12, x23·x24) f(x13·x23, x34) = f(x23, x34) f(x12·x13, x24·x34) f(x12, x23) (in B̂₄)
+x ↦ x^λ, y ↦ f⁻¹ y^λ f is bijective on F̂₂
+```
 
 The theorem says that for every embedding Q̄ → ℂ, a suitable "marking" of the geometric fundamental group of P¹ minus {0, 1, ∞} exists, and that for every such marking there is a continuous bijection σ ↦ (m, f) from Gal(Q̄/Q) onto the GT pairs such that:
 
@@ -34,21 +38,35 @@ In `AnabelianGeometry/GrothendieckTeichmuller/ProfiniteGroups/ProfiniteCompletio
 - `Defs.lean` (imports only Mathlib): the GT pairs, the action, the marking
 - `Statement.lean` (imports only `Defs`): `Iso`
 
-**If you know this area, checking these two files is the most useful thing you can do.** Please open an issue if anything is wrong or weaker than it should be.
+At the repository root (standalone challenge files, pure `Mathlib` only):
 
-## Checks run (30 December 2026)
+- `ChallengeDefs.lean` (118 lines): verbatim copy of `Defs.lean`
+- `Challenge.lean` (16 lines): verbatim `def Iso` from `Statement.lean`, plus `theorem main : Main := sorry` and `theorem iso : Iso := sorry`
 
-The Lean and nanoda checks ran on Kaggle. The upstream comparison was done separately, file by file.
+**If you know this area, checking these files is the most useful thing you can do.** Please open an issue if anything is wrong or weaker than it should be.
+
+## Checks run (30–31 December 2026)
+
+The Lean, nanoda, and con-leche checks ran on Kaggle (4 CPU cores, 30 GiB RAM). The upstream comparison was done separately, file by file.
 
 | Check | Result |
-|---|---|
-| `lake build CheckGT` (Lean 4.34.1) | Built |
+| --- | --- |
+| `lake build CheckGT` (Lean 4.34.1) | Built (9,689 jobs) |
 | `#print axioms` for `main`, `main'`, `iso` | Only `propext`, `Classical.choice`, `Quot.sound` |
 | `leanchecker` (Lean's own kernel, trusts imported Mathlib) | Passed |
 | `nanoda` (independent kernel) on the export of `main`, `main'`, `iso` | 99,976 declarations, no errors |
+| `lake build ChallengeDefs Challenge` (Lean 4.34.1) | Built (8,927 jobs); only the 2 expected `sorry` warnings (`main`, `iso`) |
+| `con-leche --compare Challenge CheckGT` (verified external checker) | Exit code `0`: 775,673 solution decls accepted, 762,108 challenge decls accepted, 2 axioms (`main`, `iso`) justified by `CheckGT`, peak RSS 5.43 GiB |
 | Upstream comparison | All 764 `.lean` files and `LICENSE` byte-for-byte identical |
 
 SHA-256 of the file nanoda checked: `c3ddfb0f3c656ab76b9ff8761347802440cb16af7c1fc913e2ccefe95cff3760`. Logs are in `logs/`.
+
+### Notes on the standalone challenge
+
+- `ChallengeDefs.lean` and `Challenge.lean` are kept as **two separate files** (mirroring upstream `Defs.lean` and `Statement.lean`) so Lean generates the exact same file-local `_proof_n` names (`Iso._proof_1/2/3`) as `CheckGT`. A `pp.all` diff of `PadicSections.GrothendieckTeichmullerTheory.Iso` between `CheckGT` and `Challenge` is empty.
+- Merging both into one file caused Lean to deduplicate those auxiliary proof terms against earlier ones in `Gen`/`Ind`, which `con-leche --compare` rejected as differently named declarations even though the types were identical.
+- `comparator.json` matches upstream's schema for `main` and `iso`. `leanprover/comparator` itself was not run on Kaggle because the container lacks `landrun` sandboxing.
+- `main'` lives in `FundamentalGroups/Marking/Statement.lean`, and upstream's `IharaIsomorphism` is stated in `constantterm/gln`'s `Challenge.lean`; neither is included in the 16-line `Challenge.lean`.
 
 ## What has not been established
 
@@ -60,7 +78,7 @@ SHA-256 of the file nanoda checked: `c3ddfb0f3c656ab76b9ff8761347802440cb16af7c1
 
 Requires [elan](https://github.com/leanprover/elan).
 
-```bash
+```sh
 lake exe cache get
 lake build CheckGT
 lake env leanchecker CheckGT AnabelianGeometry ForMathlib
@@ -70,21 +88,28 @@ Keep all three names in the last command: they are module prefixes, and `CheckGT
 
 For nanoda, using [lean4export](https://github.com/leanprover/lean4export) at tag `v4.34.0` (built with Lean 4.34.1) and [nanoda_lib](https://github.com/ammkrn/nanoda_lib) at commit `7aa17cf6d5aca6a298db935f5a317076db2d1e25`:
 
-```bash
+```sh
 P=PadicSections.GrothendieckTeichmullerTheory
 lake env /path/to/lean4export CheckGT -- $P.main "$P.main'" $P.iso > /tmp/gt.ndjson
 /path/to/nanoda_bin logs/nanoda.json
 ```
 
+For `con-leche --compare`, using [leanprover/con-leche](https://github.com/leanprover/con-leche):
+
+```sh
+lake build ChallengeDefs Challenge CheckGT
+/path/to/con-leche --progress=10% --olean --search-path="$(lake env printenv LEAN_PATH)" --compare Challenge CheckGT
+```
+
 ## Contents
 
 | Path | Origin |
-|---|---|
+| --- | --- |
 | `AnabelianGeometry/GrothendieckTeichmuller/` (669 files) | upstream, unmodified |
 | `AnabelianGeometry/RiemannExistence/` (88 files) | upstream, unmodified |
 | `ForMathlib/Compatibility*` (7 files) | upstream, unmodified |
 | `LICENSE` | upstream, unmodified |
-| `lakefile.toml`, `CheckGT.lean`, `NOTICE`, `README.md`, `RESEARCH_LOG.md`, `lake-manifest.json`, `logs/` | added here |
+| `lakefile.toml`, `CheckGT.lean`, `ChallengeDefs.lean`, `Challenge.lean`, `comparator.json`, `NOTICE`, `README.md`, `RESEARCH_LOG.md`, `lake-manifest.json`, `logs/`, `gt-challenge.ipynb` | added here |
 
 Two of the upstream files, `ForMathlib/Compatibility/Basic.lean` and `ReindexedBasis.lean`, are not imported, so they are neither built nor checked.
 
@@ -96,5 +121,5 @@ Apache License 2.0, as upstream. See `LICENSE` and `NOTICE`.
 
 - **Upstream proof:** the author of [constantterm/gln](https://github.com/constantterm/gln).
 - **DeepSeek Flash 1214:** manual work at the start of the investigation.
-- **Gemini Helium:** the first half of the investigation.
+- **Gemini Helium:** the first half of the investigation, the standalone `ChallengeDefs.lean`/`Challenge.lean` split, and the `con-leche --compare` verification workflow.
 - **Claude Sonnet 5.6:** the later verification steps, the statement check, the upstream comparison and the draft of this README.
