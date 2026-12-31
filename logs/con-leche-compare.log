@@ -1,0 +1,69 @@
+con-leche: reading Challenge
+con-leche: read: tracing the import closure t=0.0s RSS=0.02G
+con-leche: read: loading 10746 modules t=0.6s RSS=0.03G
+con-leche: read: loaded 1075 modules (10%), 116544 constants t=5.8s RSS=0.45G
+con-leche: read: loaded 2150 modules (20%), 202285 constants t=9.3s RSS=0.51G
+con-leche: read: loaded 3224 modules (30%), 303888 constants t=14.6s RSS=0.75G
+con-leche: read: loaded 4299 modules (40%), 401399 constants t=20.9s RSS=1.05G
+con-leche: read: loaded 5373 modules (50%), 476786 constants t=26.5s RSS=1.32G
+con-leche: read: loaded 6448 modules (60%), 561659 constants t=32.6s RSS=1.58G
+con-leche: read: loaded 7523 modules (70%), 622706 constants t=39.3s RSS=1.79G
+con-leche: read: loaded 8597 modules (80%), 678240 constants t=44.3s RSS=1.99G
+con-leche: read: loaded 9672 modules (90%), 736213 constants t=48.9s RSS=2.20G
+con-leche: read: loaded 10746 modules (100%), 784229 constants t=54.1s RSS=2.36G
+con-leche: read: merging the constants of 10746 modules t=54.6s RSS=2.32G
+con-leche: read: checking the blocks of 783218 constants t=55.3s RSS=2.36G
+con-leche: read: emitting records from 783218 constants t=55.7s RSS=2.38G
+con-leche: reading CheckGT
+con-leche: read: tracing the import closure t=0.0s RSS=2.51G
+con-leche: read: loading 11507 modules t=1.3s RSS=2.49G
+con-leche: read: loaded 1151 modules (10%), 120263 constants t=5.9s RSS=2.78G
+con-leche: read: loaded 2302 modules (20%), 215958 constants t=9.6s RSS=2.92G
+con-leche: read: loaded 3453 modules (30%), 320129 constants t=14.0s RSS=3.16G
+con-leche: read: loaded 4603 modules (40%), 427096 constants t=20.6s RSS=3.48G
+con-leche: read: loaded 5754 modules (50%), 503515 constants t=27.4s RSS=3.78G
+con-leche: read: loaded 6905 modules (60%), 588028 constants t=35.1s RSS=4.13G
+con-leche: read: loaded 8055 modules (70%), 651232 constants t=41.1s RSS=4.33G
+con-leche: read: loaded 9206 modules (80%), 713734 constants t=45.9s RSS=4.50G
+con-leche: read: loaded 10357 modules (90%), 767222 constants t=50.7s RSS=4.72G
+con-leche: read: loaded 11507 modules (100%), 798579 constants t=56.9s RSS=4.82G
+con-leche: read: merging the constants of 11507 modules t=57.6s RSS=4.82G
+con-leche: read: checking the blocks of 796950 constants t=58.5s RSS=4.86G
+con-leche: read: emitting records from 796950 constants t=58.8s RSS=4.88G
+con-leche: checking: 775673 declarations on 4 workers t=136.3s
+con-leche: check 77568 (10%) t=178.7s busy=3/4
+con-leche: check 155135 (20%) t=196.6s busy=3/4
+con-leche: check 232702 (30%) t=215.1s busy=3/4
+con-leche: check 310270 (40%) t=248.3s busy=3/4
+con-leche: check 387837 (50%) t=335.1s busy=3/4
+con-leche: check 465404 (60%) t=414.8s busy=3/4
+con-leche: check 542972 (70%) t=489.8s busy=3/4
+con-leche: check 620539 (80%) t=611.7s busy=3/4
+con-leche: check 698106 (90%) t=706.1s busy=3/4
+con-leche: check 775673 (100%) t=845.6s busy=0/4
+con-leche: check done: 775673 declarations t=845.7s (check 709.5s)
+con-leche: done: parse 136.1s, check 709.5s, 4 workers t=845.7s
+con-leche: stats: phases: parse 136.1s (index 3.2s), check 709.5s
+con-leche: stats: check pool: 709.374s wall, 4 workers, 775673 records, busy 2832.142s (99.8%); tail 0.257s after the last start, 4 busy then, 0.238s worker-time in it (23.1%)
+con-leche: stats: peak RSS 5.43 GiB
+con-leche: checking: 762108 declarations on 4 workers t=863.2s
+con-leche: check 76211 (10%) t=907.1s busy=3/4
+con-leche: check 152422 (20%) t=924.9s busy=3/4
+con-leche: check 228633 (30%) t=944.5s busy=3/4
+con-leche: check 304844 (40%) t=978.7s busy=3/4
+con-leche: check 381054 (50%) t=1052.2s busy=3/4
+con-leche: check 457265 (60%) t=1129.1s busy=3/4
+con-leche: check 533476 (70%) t=1221.3s busy=3/4
+con-leche: check 609687 (80%) t=1341.8s busy=3/4
+con-leche: check 685898 (90%) t=1433.0s busy=3/4
+con-leche: check 762108 (100%) t=1548.1s busy=0/4
+con-leche: check done: 762108 declarations t=1548.3s (check 685.2s)
+con-leche: done: parse 863.0s, check 685.2s, 4 workers t=1548.3s
+con-leche: stats: phases: parse 863.0s (index 4.5s), check 685.2s
+con-leche: stats: check pool: 685.032s wall, 4 workers, 762108 records, busy 2734.305s (99.7%); tail 0.331s after the last start, 4 busy then, 0.378s worker-time in it (28.5%)
+con-leche: stats: peak RSS 5.43 GiB
+con-leche: accepted 762108 declarations, 2 axioms justified by the solution CheckGT (775673 declarations accepted) (--verified)
+con-leche: theorem PadicSections.GrothendieckTeichmullerTheory.iso justified by the solution
+con-leche: theorem PadicSections.GrothendieckTeichmullerTheory.main justified by the solution
+=== FINAL VERDICT ===
+con-leche --compare exit code: 0  (0=ACCEPTED, 1=rejected, 2=declined, 3=bad usage)
