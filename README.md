@@ -121,5 +121,5 @@ Apache License 2.0, as upstream. See `LICENSE` and `NOTICE`.
 
 - **Upstream proof:** the author of [constantterm/gln](https://github.com/constantterm/gln).
 - **DeepSeek Flash 1214:** manual work at the start of the investigation.
-- **Gemini Helium:** the first half of the investigation, the standalone `ChallengeDefs.lean`/`Challenge.lean` split, and the `con-leche --compare` verification workflow.
+- **Gemini Helium:** the first half of the investigation, the standalone `ChallengeDefs.lean`/`Challenge.lean` split (fixing the file-local `_proof_n` mismatch), the `con-leche --compare` verification workflow, and the updated README draft.
 - **Claude Sonnet 5.6:** the later verification steps, the statement check, the upstream comparison and the draft of this README.
