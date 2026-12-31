@@ -27,3 +27,8 @@ leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingD
 name = "Challenge"
 roots = ["Challenge"]
 leanOptions = [{name = "autoImplicit", value = false}]
+
+[[lean_lib]]
+name = "ChallengeDefs"
+roots = ["ChallengeDefs"]
+leanOptions = [{name = "autoImplicit", value = false}]
