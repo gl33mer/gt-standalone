@@ -66,7 +66,7 @@ All checks below ran from [`gt-challenge.ipynb`](gt-challenge.ipynb) on a free K
 | `leanchecker` (Lean's own kernel, trusts imported Mathlib), `LEAN_NUM_THREADS=2` | Exit code `0`; 762 proof files and `CheckGT` replayed |
 | `nanoda` (independent kernel) on the export of `main`, `main'`, `iso` | Exit code `0`; 99,976 declarations, no errors |
 | `con-leche --compare Challenge CheckGT` (verified external checker) | Exit code `0`: 775,673 solution decls accepted, 762,108 challenge decls accepted, 2 axioms (`main`, `iso`) justified by `CheckGT`, peak RSS 5.45 GiB |
-| comparator.json | unverified | 
+| comparator.json | Unverified. Kaggle container lacks landrun sandboxing | 
 
 SHA-256 of the file nanoda checked: `c3ddfb0f3c656ab76b9ff8761347802440cb16af7c1fc913e2ccefe95cff3760`. Logs are in `logs/`.
 
