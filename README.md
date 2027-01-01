@@ -14,7 +14,7 @@ Gal(Q̄/Q) ≅ GT̂
 
 **Scope:** This extracts main, main', and iso. It does not extract the derivation of upstream's IharaIsomorphism, and it does not establish equivalence with upstream's challenge statement.
 
-- by standalone we don't mean to imply it is small, minimal or easy to read but rather "closed under its own dependencies".
+- By standalone we don't mean to imply it is small, minimal or easy to read but rather "closed under its own dependencies".
 
 
 ## What is claimed
