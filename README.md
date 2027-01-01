@@ -12,6 +12,8 @@ Gal(Q̄/Q) ≅ GT̂
 
 **Status:** machine-checked, but **not reviewed by a specialist**. This README and the statement check were AI-assisted (see [Credits](#credits)).
 
+**Scope:** This extracts main, main', and iso. It does not extract the derivation of upstream's IharaIsomorphism, and it does not establish equivalence with upstream's challenge statement.
+
 - by standalone we don't mean to imply it is small, minimal or easy to read but rather "closed under its own dependencies".
 
 
