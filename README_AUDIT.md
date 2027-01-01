@@ -137,10 +137,9 @@ Let F̂₂ be the free profinite group on x, y. A *GT pair* is (m, f), with m in
 - **Reason:** Per task instruction with exact URL.
 
 ### 5.7 con-leche row
-- **Current:** (need to check; the Checks table has `lake build CheckGT`, `#print axioms`, `leanchecker`, `nanoda`, `Upstream comparison`)
-- **Proposed:** In the "Upstream comparison" row, add `(main and iso; not main')` if not already implied.
-- **Reason:** Per task instruction; clarifies that the upstream comparison covers main and iso but not main'.
-
+- **Current:** In the "Checks run" table, the con-leche row reads: `(con-leche comparison covers main and iso; not main')`. This note appears in the con-leche row itself, not in the upstream comparison intro.
+- **Proposed:** As changed in README.md, the con-leche row of theChecks table explicitly states `(main and iso; not main')`. The "Upstream comparison" intro names `constantterm/gln@9924a35`; it does not repeat the con-leche note.
+- **Reason:** The con-leche comparison scope was moved from the upstream comparison intro into theChecks table con-leche row, per the final README.md layout.
 ---
 
 ## 5.8 Invalid 0ccf080 reference

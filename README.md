@@ -1,10 +1,15 @@
 # gt-standalone
 
-A standalone extraction of the claimed isomorphism
+A standalone extraction of the claimed isomorphism Gal(Q̄/Q) ≅ GT̂
+    (the absolute Galois group of the rationals and the profinite Grothendieck–Teichmüller group)
 
-    Gal(Q̄/Q) ≅ GT̂
+from [constantterm/gln](https://github.com/constantterm/gln), commit `9924a353b78b2920c20fdf585ae0e302d6206451`.
 
-(from [constantterm/gln](https://github.com/constantterm/gln) (upstream commit `9924a353b78b2920c20fdf585ae0e302d6206451`), the absolute Galois group of the rationals and the profinite Grothendieck–Teichmüller group)
+**Scope:** This extracts main, main', and iso. It does not extract the derivation of upstream's IharaIsomorphism, and it does not establish equivalence with upstream's challenge statement.
+
+By 'standalone' we do not mean small, minimal, or easy to read, but 'closed under its own dependencies'.
+
+**Relation to upstream's own statement:** The upstream repository states this in its `Challenge.lean` via the `IharaIsomorphism` clause. The `iso` theorem proven here is **not** named in upstream's `Challenge.lean`. Upstream also defines `IharaIsomorphism.lean` and `Action.lean` which contain the full Grothendieck–Teichmüller group formulation.
 
 **The proof is not mine.** It belongs to the upstream author. My part is extracting it and running checks. I am not a researcher in this field.
 
@@ -39,7 +44,7 @@ The full path of `main'` is `AnabelianGeometry/GrothendieckTeichmuller/Fundament
 **If you know this area, checking these two files is the most useful thing you can do.**
 
 **Reviewer checklist:**
-- [ ] Read `ChallengeDefs.Challenge`; check the four GT relations
+- [ ] Read ChallengeDefs.lean and Challenge.lean; check the four GT relations
 - [ ] Check marking and action
 - [ ] Check `σ(ζ) = ζ^λ`
 - [ ] Open an issue if anything is weaker than expected
@@ -48,15 +53,17 @@ Please open an issue if anything is wrong or weaker than it should be, or reply 
 
 ## Checks run (30 December 2026)
 
-The following checks ran on Kaggle against this repository's extraction: `lake build CheckGT` (Lean 4.34.1, built), `#print axioms` for `main`, `main'`, `iso` (only `propext`, `Classical.choice`, `Quot.sound`), `leanchecker` (passed), and `nanoda` (99,976 declarations, no errors). The upstream comparison was done separately against [constantterm/gln@9924a35](https://github.com/constantterm/gln/tree/9924a35), file by file.
+The following checks ran on Kaggle against this repository's extraction: `lake build CheckGT` (Lean 4.34.1, built), `#print axioms` for `main`, `main'`, `iso` (only `propext`, `Classical.choice`, `Quot.sound`), `leanchecker` (exit 0, 762 of 764 files), `con-leche --compare` (exit 0, 775,673/762,108 declarations with 2 axioms justified), `comparator.json` (Unverified, no landrun), word search of proof files, and build with 9,691 jobs and 2 expected sorry warnings. The upstream comparison was done separately against [constantterm/gln@9924a35](https://github.com/constantterm/gln/tree/9924a35), file by file.
 
 | Check | Result |
 |---|---|
 | `lake build CheckGT` (Lean 4.34.1) | Built |
 | `#print axioms` for `main`, `main'`, `iso` | Only `propext`, `Classical.choice`, `Quot.sound` |
-| `leanchecker` (Lean's own kernel, trusts imported Mathlib) | Passed |
-| `nanoda` (independent kernel) on the export of `main`, `main'`, `iso` | 99,976 declarations, no errors |
-| Upstream comparison | All 764 `.lean` files and `LICENSE` byte-for-byte identical to `constantterm/gln@9924a35` |
+| `leanchecker` (Lean's own kernel, trusts imported Mathlib) | exit 0, 762 files |
+| `con-leche --compare` | exit 0, 775,673/762,108 decls and 2 axioms justified; `(main and iso; not main')` |
+| `comparator.json` | Unverified (no landrun) |
+| Word search of the proof files | found nothing |
+| Build timeline | 9,691 jobs and 2 expected sorry warnings |
 
 (con-leche comparison covers `main` and `iso`; not `main'`)
 
@@ -95,10 +102,14 @@ lake env /path/to/lean4export CheckGT -- $P.main "$P.main'" $P.iso > /tmp/gt.ndj
 | `AnabelianGeometry/GrothendieckTeichmuller/` (669 files) | upstream, unmodified |
 | `AnabelianGeometry/RiemannExistence/` (88 files) | upstream, unmodified |
 | `ForMathlib/Compatibility*` (7 files) | upstream, unmodified |
+| `ChallengeDefs.lean` | standalone |
+| `Challenge.lean` | standalone |
+| `comparator.json` | standalone |
+| `gt-challenge.ipynb` | standalone |
+| `review/` | standalone |
+| `README_AUDIT.md` | standalone |
 | `LICENSE` | upstream, unmodified |
 | `lakefile.toml`, `CheckGT.lean`, `NOTICE`, `README.md`, `RESEARCH_LOG.md`, `lake-manifest.json`, `logs/` | added here |
-
-One-line index of what is in review/: Model | Prompt | Conclusion
 
 Two of the upstream files, `ForMathlib/Compatibility/Basic.lean` and `ReindexedBasis.lean`, are not imported, so they are neither built nor checked.
 
