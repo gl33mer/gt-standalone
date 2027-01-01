@@ -41,6 +41,13 @@ Root standalone files first: `ChallengeDefs.lean` and `Challenge.lean`. Then the
 
 The full path of `main'` is `AnabelianGeometry/GrothendieckTeichmuller/FundamentalGroups/Marking/Statement.lean`; it has no pure-Mathlib challenge file.
 
+
+## Notes on the standalone challenge
+This extracts `main`, `main'`, and `iso` from upstream's proof-n files (`proof_n` schema).
+The `comparator.json` schema uses `landrun` sandboxing which is not available in the Kaggle container, so it remains unverified.
+The `IharaIsomorphism` derivation in upstream depends on `main` and a much larger part of the proof; it is not included or checked here, and does not establish equivalence with upstream's challenge statement.
+The `iso` theorem proven here is **not** named in upstream's `Challenge.lean`.
+
 **If you know this area, checking these two files is the most useful thing you can do.**
 
 **Reviewer checklist:**
@@ -53,21 +60,21 @@ Please open an issue if anything is wrong or weaker than it should be, or reply 
 
 ## Checks run (30 December 2026)
 
-The following checks ran on Kaggle against this repository's extraction: `lake build CheckGT` (Lean 4.34.1, built), `#print axioms` for `main`, `main'`, `iso` (only `propext`, `Classical.choice`, `Quot.sound`), `leanchecker` (exit 0, 762 of 764 files), `con-leche --compare` (exit 0, 775,673/762,108 declarations with 2 axioms justified), `comparator.json` (Unverified, no landrun), word search of proof files, and build with 9,691 jobs and 2 expected sorry warnings. The upstream comparison was done separately against [constantterm/gln@9924a35](https://github.com/constantterm/gln/tree/9924a35), file by file.
+The following checks ran on Kaggle against this repository's extraction: `lake build CheckGT` (Lean 4.34.1, built), `#print axioms` for `main`, `main'`, `iso` (only `propext`, `Classical.choice`, `Quot.sound`), `leanchecker` (exit 0; 762 proof files and CheckGT replayed), `con-leche --compare` (exit 0: 775,673 solution decls accepted, 762,108 challenge decls accepted, 2 axioms (main, iso) justified by CheckGT, peak RSS 5.45 GiB), `comparator.json` (Unverified. Kaggle container lacks landrun sandboxing), word-search result, and build with 9,691 jobs; Challenge.lean has the 2 expected sorry warnings. The upstream comparison was done separately against [constantterm/gln@9924a35](https://github.com/constantterm/gln/tree/9924a35), file by file.
 
 | Check | Result |
 |---|---|
 | `lake build CheckGT` (Lean 4.34.1) | Built |
 | `#print axioms` for `main`, `main'`, `iso` | Only `propext`, `Classical.choice`, `Quot.sound` |
-| `leanchecker` (Lean's own kernel, trusts imported Mathlib) | exit 0, 762 files |
-| `con-leche --compare` | exit 0, 775,673/762,108 decls and 2 axioms justified; `(main and iso; not main')` |
-| `comparator.json` | Unverified (no landrun) |
+| `leanchecker` | exit 0; 762 proof files and CheckGT replayed |
+| `con-leche --compare` | exit 0: 775,673 solution decls accepted, 762,108 challenge decls accepted, 2 axioms (main, iso) justified by CheckGT; `(main and iso; not main')` |
+| `comparator.json` | Unverified. Kaggle container lacks landrun sandboxing |
 | Word search of the proof files | found nothing |
-| Build timeline | 9,691 jobs and 2 expected sorry warnings |
+| Build timeline | 9,691 jobs; Challenge.lean has the 2 expected sorry warnings |
 
 (con-leche comparison covers `main` and `iso`; not `main'`)
 
-SHA-256 of `/tmp/gt.ndjson`: `c3ddfb0f3c656ab76b9ff8761347802440cb16af7c1fc913e2ccefe95cff3760`.
+SHA-256 of `/tmp/gt.ndjson`: `c3ddfb0f3c656ab76b9ff8761347802440cb16af7c1fc913e2ccefe95cff3760`. Logs are in `logs/`.
 
 ## What has not been established
 
@@ -80,19 +87,21 @@ SHA-256 of `/tmp/gt.ndjson`: `c3ddfb0f3c656ab76b9ff8761347802440cb16af7c1fc913e2
 Requires [elan](https://github.com/leanprover/elan).
 
 ```bash
-lake exe cache get
+LEAN_NUM_THREADS=2 lake exe cache get
 lake build CheckGT
-lake env leanchecker CheckGT AnabelianGeometry ForMathlib
+LEAN_NUM_THREADS=2 lake env leanchecker CheckGT AnabelianGeometry ForMathlib
 ```
 
 Keep all three names in the last command: they are module prefixes, and `CheckGT` alone would replay only that file.
+
+<Memory note: the Kaggle container has limited RAM; if the Lean check OOMs, reduce `LEAN_NUM_THREADS` or use a persistent leaning cache.>
 
 For nanoda, using [lean4export](https://github.com/leanprover/lean4export) at tag `v4.34.0` (built with Lean 4.34.1) and [nanoda_lib](https://github.com/ammkrn/nanoda_lib) at commit `7aa17cf6d5aca6a298db935f5a317076db2d1e25`:
 
 ```bash
 P=PadicSections.GrothendieckTeichmullerTheory
 lake env /path/to/lean4export CheckGT -- $P.main "$P.main'" $P.iso > /tmp/gt.ndjson
-/path/to/nanoda_bin /tmp/gt.ndjson
+/con-leche --compare reproduce > /tmp/gt.con-leche.json
 ```
 
 ## Contents
