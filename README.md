@@ -8,6 +8,8 @@ Gal(Q̄/Q) ≅ GT̂
 
 (the absolute Galois group of the rationals and the profinite Grothendieck–Teichmüller group) from [constantterm/gln](https://github.com/constantterm/gln), commit `9924a353b78b2920c20fdf585ae0e302d6206451`.
 
+* by standalone we don't mean to imply it is small, minimal or easy to read but rather "closed under its own dependencies".
+
 **The proof is not mine.** It belongs to the upstream author. My part is extracting it and running checks. I am not a researcher in this field.
 
 **Status:** machine-checked, but **not reviewed by a specialist**. This README and the statement check were AI-assisted (see [Credits](#credits)).
