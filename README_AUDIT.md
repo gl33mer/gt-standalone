@@ -143,6 +143,14 @@ Let F̂₂ be the free profinite group on x, y. A *GT pair* is (m, f), with m in
 
 ---
 
+## 5.8 Invalid 0ccf080 reference
+
+- `0ccf080` is absent from this repository's git history and unreachable objects (`git log --all --oneline | grep -i "0ccf08"` and `git fsck --no-reflogs --unreachable | grep -i "0ccf08"` both return nothing).
+- GitHub API for `constantterm/gln` commit `0ccf080` returns HTTP 422 "No commit found for SHA: 0ccf080".
+- Therefore README no longer cites `0ccf080`; checks are described as run against this repository's extraction, and upstream comparison is pinned to `constantterm/gln@9924a35`.
+
+---
+
 ## Open questions for the maintainer
 
 (If any finding contradicts what the README claims and cannot be resolved from the repo, they would be listed here. No contradictions were found that could not be resolved from the available source.)

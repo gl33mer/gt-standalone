@@ -48,7 +48,7 @@ Please open an issue if anything is wrong or weaker than it should be, or reply 
 
 ## Checks run (30 December 2026)
 
-The Lean and nanoda checks ran on Kaggle against this repository's extraction. The upstream comparison was done separately against [constantterm/gln@9924a35](https://github.com/constantterm/gln/tree/9924a35), file by file.
+The following checks ran on Kaggle against this repository's extraction: `lake build CheckGT` (Lean 4.34.1, built), `#print axioms` for `main`, `main'`, `iso` (only `propext`, `Classical.choice`, `Quot.sound`), `leanchecker` (passed), and `nanoda` (99,976 declarations, no errors). The upstream comparison was done separately against [constantterm/gln@9924a35](https://github.com/constantterm/gln/tree/9924a35), file by file.
 
 | Check | Result |
 |---|---|
