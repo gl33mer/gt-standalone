@@ -2,7 +2,7 @@
 
 **This is an AI review (Claude), not expert review.** A Claude model also did the earlier statement check and drafted the README, so it is not independent of those.
 
-Reviewed: `ChallengeDefs.lean` and `Challenge.lean` on `main` at `4f4e9c6`, 1 January 2027. Method: reading the Lean against published definitions. Nothing new was compiled or computed.
+Reviewed: `ChallengeDefs.lean` and `Challenge.lean` on `main` at `4f4e9c6`, 1 January 2027. Method: reading the Lean against published definitions. Nothing new was compiled or computed. The marking argument and blind-pass results were added afterwards.
 
 ## Verdict
 
@@ -46,7 +46,23 @@ From `Iso`, one marking π already gives a bijection from Gal(Q̄/Q) onto the GT
 
 - `InertiaOutsideCusps` gives the kernel of π onto the fundamental group of P¹ minus {0, 1, ∞}. Match.
 - `Gen` takes x, y as counterclockwise inertia generators at 0 and 1. Match.
-- `cj` requires complex conjugation to invert both x and y, as for the real base point 01. Match. Whether this fixes the classical marking up to the harmless ambiguity was **not** checked.
+- `cj` requires complex conjugation to invert both x and y, as for the real base point 01. Match. This fixes the marking up to inner automorphisms (see below).
+
+## All markings are equivalent
+
+`Iso` holds for every π satisfying `Mark`, which could in principle be stronger than the classical statement about one marking. It is not, by this hand argument (not formalised).
+
+Let π and π′ satisfy `Mark j`. Both are surjective with the same kernel, so π′ = α∘π for an automorphism α of F̂₂. Write ι for x ↦ x⁻¹, y ↦ y⁻¹.
+
+1. The valuations over t = 0 are conjugate under the geometric group, so by `m0` α sends x to a conjugate of a power of x. The action on roots of t forces the power to be 1. Likewise for y at t = 1.
+2. So β = Ad(c)∘α, for some c, has β(x) = x and β(y) = f⁻¹yf.
+3. `cj` for π and π′ gives ι∘β = β∘ι∘Ad(u) = Ad(h)∘β∘ι with h = β(ι(u)). Applied to x, h centralises x, so h = x^k.
+4. Applied to y, this gives ι(f) = y⁻ⁿ f x⁻ᵏ for some n. Abelianising f ≡ x^p y^q gives k = 2p and n = 2q.
+5. Then f′ = y^(−q) f x^(−p) is fixed by ι, so f′ = 1. Hence β = Ad(x^(−p)), and α is inner.
+
+For π′ = Ad(w)∘π the same map s works, after changing each lift by an element of the geometric group. No condition at ∞ is needed: it follows.
+
+This uses two facts about F̂₂: the centraliser of x is the closure of ⟨x⟩ (likewise y), and only the identity is fixed by ι ([S] §1.4).
 
 ## Non-vacuity
 
@@ -59,6 +75,25 @@ From `Iso`, one marking π already gives a bijection from Gal(Q̄/Q) onto the GT
 2. An invertible endomorphism of this form has an inverse of the same form ([S] p. 186).
 3. `act` is injective on GT pairs.
 4. Mathlib's `ProfiniteCompletion`, `ValuationSubring` and `AlgebraicClosure` mean what their names say.
+
+## Blind pass (1 January 2027)
+
+Method and prompts: `BLIND_PASS.md`. `input_a` is the real file. `input_b` has one planted error: in the pentagon, `b5 * b6` (x24·x34) is replaced by `b2 * b6` (x23·x34). Replies are in `blind-*.md`.
+
+| Reader | Recognised the conjecture (A) | GT relations on A | Planted error in B |
+| --- | --- | --- | --- |
+| Gemini Helium (High) | Yes | Match | **Caught** at Prompt 1 |
+| ChatGPT (Think, free tier) | Yes | Match | **Missed**: called it the standard pentagon, at both prompts |
+
+By the rule fixed beforehand, ChatGPT's "no mismatch" on the real file carries little weight. Gemini's carries more.
+
+Points raised on the real file:
+
+- **Universal quantification over π** (both readers): answered by the argument above.
+- **Invertibility as bijectivity on F̂₂** (both): relies on item 2 above.
+- **Inertia, normality of the kernel, group law via `act`** (ChatGPT): proof obligations or items 2–3 above, not mismatches.
+
+Limits: two readers, one run each, one planted error. The definitions are recognisable despite the renaming. Gemini had worked on this project in earlier sessions, though these chats were temporary.
 
 ## Suggested Lean tests (not done)
 
