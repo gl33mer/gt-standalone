@@ -73,7 +73,7 @@ SHA-256 of the file nanoda checked: `c3ddfb0f3c656ab76b9ff8761347802440cb16af7c1
 
 ## What has not been established
 
-- That the Lean statements faithfully express the classical conjecture. AI models read `Main` and `Iso` and found that they matched; that is a first pass, not an expert audit.
+- That the Lean statements faithfully express the classical conjecture. AI models read `Main` and `Iso` and found that they matched; that is a first pass, not an expert audit. See [`review/`](review/).
 - `Main'` has not been reviewed, and the upstream challenge's definitions have not been compared in detail with these.
 - That the argument is understood mathematically. It is spread over hundreds of files, and I have not read or understood it.
 
