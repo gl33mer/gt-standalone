@@ -13,6 +13,11 @@ Included source trees (764 Lean files, 86,329 lines, unmodified):
 Added packaging/verification files:
   - lakefile.toml
   - CheckGT.lean
+  - ChallengeDefs.lean (copy of upstream's ProfiniteCompletion/Defs.lean)
+  - Challenge.lean (statement copied from upstream's Statement.lean)
+  - comparator.json
+  - gt-challenge.ipynb
+  - .gitignore
   - NOTICE
   - README.md
   - RESEARCH_LOG.md

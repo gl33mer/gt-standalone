@@ -761,3 +761,6 @@ replaying AnabelianGeometry.RiemannExistence.Assembly.CharacteristicPolynomialDi
 replaying AnabelianGeometry.RiemannExistence.Assembly.FiniteEtaleLocalisation
 replaying AnabelianGeometry.RiemannExistence.PuncturedPlaneCoverings
 replaying CheckGT
+leanchecker exit code: 0  (0=passed, 137=killed, usually out of memory)
+Lean files: 764
+Replayed:   762
