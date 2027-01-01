@@ -4,7 +4,7 @@ A standalone extraction of the claimed isomorphism
 
     Gal(Q̄/Q) ≅ GT̂
 
-(the absolute Galois group of the rationals and the profinite Grothendieck–Teichmüller group) from [constantterm/gln](https://github.com/constantterm/gln), commit `9924a353b78b2920c20fdf585ae0e302d6206451`.
+(from [constantterm/gln](https://github.com/constantterm/gln) (upstream commit `9924a353b78b2920c20fdf585ae0e302d6206451`), the absolute Galois group of the rationals and the profinite Grothendieck–Teichmüller group)
 
 **The proof is not mine.** It belongs to the upstream author. My part is extracting it and running checks. I am not a researcher in this field.
 
@@ -16,29 +16,39 @@ Upstream states this in its public `Challenge.lean` (the `IharaIsomorphism` clau
 
 Let F̂₂ be the free profinite group on x, y. A *GT pair* is (m, f), with m in Ẑ and f in the closure of the commutator subgroup of F̂₂, such that, writing λ = 2m+1 and z = (xy)⁻¹:
 
-    f(x,y) f(y,x) = 1
-    f(z,x) zᵐ f(y,z) yᵐ f(x,y) xᵐ = 1
-    f(x12, x23·x24) f(x13·x23, x34) = f(x23, x34) f(x12·x13, x24·x34) f(x12, x23)    (in B̂₄)
-    x ↦ x^λ,  y ↦ f⁻¹ y^λ f   is bijective on F̂₂
+1. `f(x,y) f(y,x) = 1` — from `Defs.lean` `two : f * ev fy fx f = 1`.
+2. `f(z,x) zᵐ f(y,z) yᵐ f(x,y) xᵐ = 1` with m — from `Defs.lean` `three : ... zp (fx * fy)⁻¹ m * ...`. *Lean uses m directly in this relation; the cyclotomic character uses λ = 2m+1.*
+3. `f(x12, x23·x24) f(x13·x23, x34) = f(x23, x34) f(x12·x13, x24·x34) f(x12, x23)    (in B̂₄)` — from `Defs.lean` `five`.
+4. `x ↦ x^λ, y ↦ f⁻¹ y^λ f   is bijective on F̂₂` — from `Defs.lean` `act` definition and `bij` field; `lp g m = g^(2m+1)`.
 
 The theorem says that for every embedding Q̄ → ℂ, a suitable "marking" of the geometric fundamental group of P¹ minus {0, 1, ∞} exists, and that for every such marking there is a continuous bijection σ ↦ (m, f) from Gal(Q̄/Q) onto the GT pairs such that:
 
 - the action of σ, by conjugation by a lift, is the one given by (m, f);
 - composition in Gal(Q̄/Q) matches composition of these actions;
-- σ(ζ) = ζ^λ on roots of unity (the cyclotomic character).
+- σ(ζ) = ζ^λ on roots of unity (the cyclotomic character) — from `Statement.lean` line 10, `σ z = z ^ (2 * k + 1)`. **Ihara; Schneps, "The Grothendieck–Teichmüller group: a survey"**. *As encoded in Defs.lean; if the two differ, Defs.lean is authoritative.*
 
 ## Where to read the statement
 
-In `AnabelianGeometry/GrothendieckTeichmuller/ProfiniteGroups/ProfiniteCompletion/`:
+Root standalone files first: `ChallengeDefs.lean` and `Challenge.lean`. Then the upstream pair in `AnabelianGeometry/GrothendieckTeichmuller/ProfiniteGroups/ProfiniteCompletion/`:
 
 - `Defs.lean` (imports only Mathlib): the GT pairs, the action, the marking
 - `Statement.lean` (imports only `Defs`): `Iso`
 
-**If you know this area, checking these two files is the most useful thing you can do.** Please open an issue if anything is wrong or weaker than it should be.
+The full path of `main'` is `AnabelianGeometry/GrothendieckTeichmuller/FundamentalGroups/Marking/Statement.lean`; it has no pure-Mathlib challenge file.
+
+**If you know this area, checking these two files is the most useful thing you can do.**
+
+**Reviewer checklist:**
+- [ ] Read `ChallengeDefs.Challenge`; check the four GT relations
+- [ ] Check marking and action
+- [ ] Check `σ(ζ) = ζ^λ`
+- [ ] Open an issue if anything is weaker than expected
+
+Please open an issue if anything is wrong or weaker than it should be, or reply in the [Zulip thread](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Claimed.20.20GT.20proof.20-.20extraction.20from.20constantterm.2Fgln/with/657819206).
 
 ## Checks run (30 December 2026)
 
-The Lean and nanoda checks ran on Kaggle. The upstream comparison was done separately, file by file.
+The Lean and nanoda checks ran on Kaggle against this repository's extraction. The upstream comparison was done separately against [constantterm/gln@9924a35](https://github.com/constantterm/gln/tree/9924a35), file by file.
 
 | Check | Result |
 |---|---|
@@ -46,14 +56,16 @@ The Lean and nanoda checks ran on Kaggle. The upstream comparison was done separ
 | `#print axioms` for `main`, `main'`, `iso` | Only `propext`, `Classical.choice`, `Quot.sound` |
 | `leanchecker` (Lean's own kernel, trusts imported Mathlib) | Passed |
 | `nanoda` (independent kernel) on the export of `main`, `main'`, `iso` | 99,976 declarations, no errors |
-| Upstream comparison | All 764 `.lean` files and `LICENSE` byte-for-byte identical |
+| Upstream comparison | All 764 `.lean` files and `LICENSE` byte-for-byte identical to `constantterm/gln@9924a35` |
 
-SHA-256 of the file nanoda checked: `c3ddfb0f3c656ab76b9ff8761347802440cb16af7c1fc913e2ccefe95cff3760`. Logs are in `logs/`.
+(con-leche comparison covers `main` and `iso`; not `main'`)
+
+SHA-256 of `/tmp/gt.ndjson`: `c3ddfb0f3c656ab76b9ff8761347802440cb16af7c1fc913e2ccefe95cff3760`.
 
 ## What has not been established
 
 - That the Lean statements faithfully express the classical conjecture. An AI model read `Iso` and found that it matched; that is a first pass, not an expert audit.
-- `Main` and `Main'` have not been separately reviewed, and the upstream challenge's definitions have not been compared in detail with these.
+- `Main` and `Main'` have been machine-checked (Lean built and passed checks), but the statements have not been reviewed by a specialist. The upstream challenge's definitions have not been compared in detail with these.
 - That the argument is understood mathematically. It is spread over hundreds of files, and I have not read or understood it.
 
 ## Reproduce
@@ -73,7 +85,7 @@ For nanoda, using [lean4export](https://github.com/leanprover/lean4export) at ta
 ```bash
 P=PadicSections.GrothendieckTeichmullerTheory
 lake env /path/to/lean4export CheckGT -- $P.main "$P.main'" $P.iso > /tmp/gt.ndjson
-/path/to/nanoda_bin logs/nanoda.json
+/path/to/nanoda_bin /tmp/gt.ndjson
 ```
 
 ## Contents
@@ -86,7 +98,12 @@ lake env /path/to/lean4export CheckGT -- $P.main "$P.main'" $P.iso > /tmp/gt.ndj
 | `LICENSE` | upstream, unmodified |
 | `lakefile.toml`, `CheckGT.lean`, `NOTICE`, `README.md`, `RESEARCH_LOG.md`, `lake-manifest.json`, `logs/` | added here |
 
+One-line index of what is in review/: Model | Prompt | Conclusion
+
 Two of the upstream files, `ForMathlib/Compatibility/Basic.lean` and `ReindexedBasis.lean`, are not imported, so they are neither built nor checked.
+
+## Word search of the proof files
+A word search of the proof files for `sorry`, `admit`, `axiom`, `sorryAx`, `native_decide`, `ofReduceBool`, `ofReduceNat`, `implemented_by`, `extern`, `unsafe`, `partial`, `skipKernelTC` and `trustCompiler` found nothing.
 
 ## License
 
