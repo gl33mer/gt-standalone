@@ -1,0 +1,6 @@
+PadicSections.GrothendieckTeichmullerTheory.main : PadicSections.GrothendieckTeichmullerTheory.Main
+PadicSections.GrothendieckTeichmullerTheory.main' : PadicSections.GrothendieckTeichmullerTheory.MarkingUniqueness.Main'
+PadicSections.GrothendieckTeichmullerTheory.iso : PadicSections.GrothendieckTeichmullerTheory.Iso
+'PadicSections.GrothendieckTeichmullerTheory.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PadicSections.GrothendieckTeichmullerTheory.main'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PadicSections.GrothendieckTeichmullerTheory.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
